@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+:root,
+[data-theme='sakura'] {
+  --bg-canvas: #fdf8ee;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #fff4df;
+  --bg-glass: rgba(255, 251, 242, 0.92);
+  --ink: #1b1726;
+  --ink-muted: #5b536b;
+  --border-ink: #1b1726;
+  --grid-dot: rgba(27, 23, 38, 0.14);
+  --grid-line: rgba(27, 23, 38, 0.05);
+  --screentone: rgba(255, 77, 141, 0.08);
+  --shadow-color: #1b1726;
+
+  --accent-sakura: #ff4d8d;
+  --accent-cyan: #00bce6;
+  --accent-amber: #ffb800;
+  --accent-matcha: #1ad18a;
+  --accent-violet: #7c5cff;
+
+  --tape-sakura: rgba(255, 117, 168, 0.65);
+  --tape-cyan: rgba(0, 200, 248, 0.55);
+  --tape-amber: rgba(255, 198, 41, 0.65);
+}
+
+[data-theme='akiba'] {
+  --bg-canvas: #12101d;
+  --bg-surface: #1d192e;
+  --bg-surface-alt: #27213d;
+  --bg-glass: rgba(25, 21, 40, 0.92);
+  --ink: #f7f3ff;
+  --ink-muted: #b1a8cc;
+  --border-ink: #07060d;
+  --grid-dot: rgba(255, 255, 255, 0.14);
+  --grid-line: rgba(124, 92, 255, 0.1);
+  --screentone: rgba(0, 210, 255, 0.07);
+  --shadow-color: #05040a;
+
+  --accent-sakura: #ff5c97;
+  --accent-cyan: #18dcff;
+  --accent-amber: #ffd13b;
+  --accent-matcha: #2ef2a4;
+  --accent-violet: #957bff;
+
+  --tape-sakura: rgba(255, 92, 151, 0.55);
+  --tape-cyan: rgba(24, 220, 255, 0.45);
+  --tape-amber: rgba(255, 209, 59, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+textarea {
+  user-select: text;
+  font-family: inherit;
+}
+
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Cel-shaded anime card & button primitives */
+.cel-box {
+  background: var(--bg-surface);
+  border: 2.5px solid var(--border-ink);
+  box-shadow: 4px 4px 0px var(--shadow-color);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='akiba'] .cel-box {
+  border-color: rgba(247, 243, 255, 0.28);
+  box-shadow: 5px 5px 0px #06040c;
+}
+
+.cel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bg-surface);
+  color: var(--ink);
+  border: 2px solid var(--border-ink);
+  box-shadow: 3px 3px 0px var(--shadow-color);
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+[data-theme='akiba'] .cel-btn {
+  border-color: rgba(247, 243, 255, 0.35);
+}
+
+.cel-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0px var(--shadow-color);
+}
+
+.cel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow-color);
+}
+
+/* Manga halftone screentone overlay */
+.screentone-bg {
+  background-image: radial-gradient(var(--screentone) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+/* Washi tape strip on scattered cards */
+.washi-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2.5deg);
+  width: 68px;
+  height: 20px;
+  border-left: 2px dashed rgba(255, 255, 255, 0.45);
+  border-right: 2px dashed rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  z-index: 5;
+  backdrop-filter: blur(2px);
+}
+
+/* Speech bubble tail for text notes */
+.manga-tail::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 26px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 14px solid var(--border-ink);
+}
+
+[data-theme='akiba'] .manga-tail::after {
+  border-top-color: rgba(247, 243, 255, 0.35);
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) rotate(-3deg);
+  }
+  70% {
+    transform: scale(1.03) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes eqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-active {
+  animation: eqBounce 0.6s ease-in-out infinite;
+  transform-origin: bottom;
+}
